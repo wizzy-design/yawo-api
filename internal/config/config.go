@@ -9,13 +9,13 @@ import (
 )
 
 type Config struct {
-	Port string
-	DatabaseURL string
-	JWTSecret string
-	UploadDir string
+	Port          string
+	DatabaseURL   string
+	JWTSecret     string
+	UploadDir     string
 	AllowedOrigin string
-	DefaultCity string
-	Location *time.Location
+	DefaultCity   string
+	Location      *time.Location
 }
 
 func Load() (*Config, error) {
@@ -39,13 +39,13 @@ func Load() (*Config, error) {
 	}
 
 	return &Config{
-		Port: getEnv("PORT", "8080"),
-		DatabaseURL: dbURL,
-		JWTSecret: jwtSecret,
-		UploadDir: getEnv("UPLOAD_DIR", "./uploads"),
+		Port:          getEnv("PORT", "8080"),
+		DatabaseURL:   dbURL,
+		JWTSecret:     jwtSecret,
+		UploadDir:     getEnv("UPLOAD_DIR", "./uploads"),
 		AllowedOrigin: getEnv("ALLOWED_ORIGIN", "*"),
-		DefaultCity: getEnv("DEFAULT_CITY", "jos"),
-		Location: loc,
+		DefaultCity:   getEnv("DEFAULT_CITY", "jos"),
+		Location:      loc,
 	}, nil
 }
 
